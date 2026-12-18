@@ -8,9 +8,10 @@ resources:
   - install.yaml
 
 images:
-  - name: controller
+  - name: ghcr.io/ansible/apme-operator
     newName: image-registry.openshift-image-registry.svc:5000/apme/apme-operator
-    newTag: "0.1.2"
+    # Scoped OpenShift build published as apme-operator:0.1.5.
+    digest: sha256:3c00a0553bd306812facdb3ef5078deb972a5af00c445faf6c1a4f749c3f5592
 
 patches:
   - path: deployment-patch.yaml

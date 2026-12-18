@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/managed-by: apme-operator
 spec:
   # Released APME from Quay (not lab pipeline).
-  version: "2026.8.9"
+  version: "2026.12.1"
   replicas: 1
   image:
     registry: quay.io/ansible

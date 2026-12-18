@@ -12,7 +12,8 @@ spec:
     type: Git
     git:
       uri: https://github.com/djdanielsson/apme-operator.git
-      ref: codex/watch-namespace-fork
+      # Upstream v0.1.5 with the lab's WATCH_NAMESPACE patch.
+      ref: 7761de11bf732c744f533458b55fa4aadbca99b1
   strategy:
     type: Docker
     dockerStrategy:
@@ -20,7 +21,7 @@ spec:
   output:
     to:
       kind: ImageStreamTag
-      name: apme-operator:0.1.2
+      name: apme-operator:0.1.5
   resources:
     requests:
       cpu: 500m
@@ -28,6 +29,3 @@ spec:
     limits:
       cpu: "2"
       memory: 4Gi
-  # Manual / binary builds only. First image is typically:
-  #   oc start-build apme-operator -n apme --from-dir=<apme-operator> --follow
-  triggers: []

@@ -4,8 +4,6 @@ kind: Deployment
 metadata:
   name: apme-operator-controller-manager
   namespace: apme
-  annotations:
-    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"apme-operator:0.1.2","namespace":"apme"},"fieldPath":"spec.template.spec.containers[?(@.name==\"manager\")].image"}]'
 spec:
   template:
     spec:
@@ -15,8 +13,6 @@ spec:
           env:
             - name: WATCH_NAMESPACE
               value: apme
-            - name: LEADER_ELECTION_ID
-              value: b760e4bf.ansible.com
           resources:
             limits:
               cpu: 500m
