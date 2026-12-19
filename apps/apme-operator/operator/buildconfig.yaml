@@ -12,8 +12,8 @@ spec:
     type: Git
     git:
       uri: https://github.com/djdanielsson/apme-operator.git
-      # Upstream v0.1.6 with the lab's WATCH_NAMESPACE patch.
-      ref: 42a99456dc1da401c91e586d251a91dd3009f381
+      # Operator PR #67 with the lab's WATCH_NAMESPACE patch, already tested in dev.
+      ref: 4155a58460a18b6b16a949230aa5daffd5f103c3
   strategy:
     type: Docker
     dockerStrategy:
@@ -21,7 +21,7 @@ spec:
   output:
     to:
       kind: ImageStreamTag
-      name: apme-operator:0.1.6
+      name: apme-operator:git-fetch-preview
   resources:
     requests:
       cpu: 500m
