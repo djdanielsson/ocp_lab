@@ -36,4 +36,4 @@ spec:
         size: 5Gi
         storageClass: lvms-lvm-local-storage
   abbenay:
-    enabled: false
+    enabled: true
