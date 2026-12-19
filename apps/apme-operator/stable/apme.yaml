@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/managed-by: apme-operator
 spec:
   # Released APME from Quay (not lab pipeline).
-  version: "2026.12.1"
+  version: "2026.12.2"
   replicas: 1
   image:
     registry: quay.io/ansible
@@ -20,9 +20,9 @@ spec:
     depAudit: true
     ui: true
   exposure:
+    uiBaseURL: https://apme-operator.apps.ocp.lab.danielsson.us.com
     route:
       enabled: true
-      host: apme-operator.apps.ocp.lab.danielsson.us.com
   storage:
     sessions:
       size: 5Gi
