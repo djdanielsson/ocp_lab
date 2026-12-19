@@ -24,6 +24,8 @@ spec:
     route:
       enabled: true
   storage:
+    # Non-dev has Git collection and role requirements enabled in Gateway Settings.
+    gitFetchClaimName: apme-git-fetch
     sessions:
       size: 5Gi
       storageClass: lvms-lvm-local-storage

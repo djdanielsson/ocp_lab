@@ -10,8 +10,8 @@ resources:
 images:
   - name: ghcr.io/ansible/apme-operator
     newName: image-registry.openshift-image-registry.svc:5000/apme/apme-operator
-    # Scoped OpenShift build published as apme-operator:0.1.6.
-    digest: sha256:c8a2e2e1554d28254d2a3abe2c99d0c8384053fac8e9eda3ad93cbfb73fce300
+    # Scoped OpenShift build published as apme-operator:git-fetch-preview.
+    digest: sha256:70c26430d1deb2319b291ea2eefda7f35becd49cbc89ec6354e03d9ce50211e5
 
 patches:
   - path: deployment-patch.yaml
