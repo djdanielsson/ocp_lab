@@ -36,7 +36,7 @@ rules:
     verbs: [get, create, update, patch]
   - apiGroups: [apps]
     resources: [deployments]
-    verbs: [get, list, patch]
+    verbs: [get, list, watch, patch]
   - apiGroups: [tekton.dev]
     resources: [pipelineruns, taskruns]
     verbs: [get, list, create, update, patch, delete]
