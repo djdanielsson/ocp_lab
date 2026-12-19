@@ -11,7 +11,7 @@ spec:
     path: apps/apme-operator/dev/
     targetRevision: main
     directory:
-      include: apme.yaml
+      include: '{apme.yaml,git-fetch-storage.yaml}'
   destination:
     server: https://kubernetes.default.svc
     namespace: apme-dev

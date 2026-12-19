@@ -18,3 +18,17 @@ patches:
     target:
       kind: Deployment
       name: apme-operator-controller-manager
+  # Preview the additive schema from ansible/apme-operator#67 for apme-dev.
+  - target:
+      group: apiextensions.k8s.io
+      version: v1
+      kind: CustomResourceDefinition
+      name: apmes.apme.ansible.com
+    patch: |-
+      - op: add
+        path: /spec/versions/0/schema/openAPIV3Schema/properties/spec/properties/storage/properties/gitFetchClaimName
+        value:
+          type: string
+          maxLength: 253
+          pattern: '^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*)?$'
+          description: Existing claim in the Apme namespace providing a dedicated, bounded tmpfs for Gateway Git fetches.

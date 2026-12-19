@@ -1,0 +1,43 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: apme-dev-git-fetch
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  capacity:
+    storage: 512Mi
+  accessModes: [ReadWriteOnce]
+  volumeMode: Filesystem
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    name: apme-git-fetch
+    namespace: apme-dev
+  local:
+    # The node mount enforces size=512m,nr_inodes=8192.
+    path: /var/lib/apme-git-fetch/apme-dev
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [ocp]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: apme-git-fetch
+  namespace: apme-dev
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  storageClassName: ""
+  volumeName: apme-dev-git-fetch
+  volumeMode: Filesystem
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 512Mi

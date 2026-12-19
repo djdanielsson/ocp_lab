@@ -6,4 +6,5 @@ resources:
   - namespace.yaml
   - ../operator-dev/
   - apme.yaml
+  - git-fetch-storage.yaml
   - routes.yaml
