@@ -27,6 +27,10 @@ metadata:
   name: apme-builder
   namespace: apme-dev
 rules:
+  - apiGroups: [apme.ansible.com]
+    resources: [apmes]
+    resourceNames: [apme-dev]
+    verbs: [get]
   - apiGroups: [""]
     resources: [configmaps]
     verbs: [get, create, update, patch]

@@ -20,6 +20,7 @@ spec:
     depAudit: true
     ui: true
   exposure:
+    uiBaseURL: https://apme-dev.apps.ocp.lab.danielsson.us.com
     route:
       # The dev Backstage UI serves its own /api endpoints. See routes.yaml.
       enabled: false

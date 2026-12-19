@@ -45,5 +45,6 @@ resources:
   - applications/graylog.yaml
   - applications/apme-prereqs.yaml
   - applications/apme-pipeline.yaml
+  - applications/apme-dev.yaml
   - applications/apme-stable.yaml
 #  - applications/github-runners.yaml

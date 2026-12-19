@@ -11,7 +11,8 @@ spec:
       default: https://github.com/djdanielsson/apme-operator.git
     - name: git-revision
       type: string
-      default: codex/watch-namespace-fork
+      # Operator PR #67 with the lab's WATCH_NAMESPACE patch.
+      default: dev/git-fetch-storage
     - name: operator-image
       type: string
       default: image-registry.openshift-image-registry.svc:5000/apme-dev/apme-operator:latest
