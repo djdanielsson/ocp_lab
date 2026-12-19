@@ -1,0 +1,39 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: apme-op-git-fetch
+spec:
+  capacity:
+    storage: 512Mi
+  accessModes: [ReadWriteOnce]
+  volumeMode: Filesystem
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    name: apme-git-fetch
+    namespace: apme
+  local:
+    # apme-git-fetch-mounts.yaml recreates this quota-enforced mount at boot.
+    path: /var/lib/apme-git-fetch/apme
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [ocp]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: apme-git-fetch
+  namespace: apme
+spec:
+  storageClassName: ""
+  volumeName: apme-op-git-fetch
+  volumeMode: Filesystem
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 512Mi

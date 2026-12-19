@@ -11,3 +11,4 @@ resources:
   - console-plugins.yaml
   - node-csr-recovery.yaml
   - apme-git-fetch-node-policy.yaml
+  - apme-git-fetch-mounts.yaml

@@ -16,7 +16,7 @@ spec:
     name: apme-git-fetch
     namespace: apme-dev
   local:
-    # The node mount enforces size=512m,nr_inodes=8192.
+    # apme-git-fetch-mounts.yaml recreates this quota-enforced mount at boot.
     path: /var/lib/apme-git-fetch/apme-dev
   nodeAffinity:
     required:

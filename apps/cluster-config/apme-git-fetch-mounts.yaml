@@ -1,0 +1,45 @@
+---
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfig
+metadata:
+  name: 99-master-apme-git-fetch-mounts
+  labels:
+    machineconfiguration.openshift.io/role: master
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  config:
+    ignition:
+      version: 3.5.0
+    systemd:
+      units:
+        - name: 'var-lib-apme\x2dgit\x2dfetch-apme\x2ddev.mount'
+          enabled: true
+          contents: |
+            [Unit]
+            Description=Bounded Git fetch storage for apme-dev
+            Before=kubelet.service
+
+            [Mount]
+            What=tmpfs
+            Where=/var/lib/apme-git-fetch/apme-dev
+            Type=tmpfs
+            Options=size=512m,nr_inodes=8192,mode=0770,gid=1000860000,nodev,nosuid,noexec
+
+            [Install]
+            WantedBy=local-fs.target
+        - name: 'var-lib-apme\x2dgit\x2dfetch-apme.mount'
+          enabled: true
+          contents: |
+            [Unit]
+            Description=Bounded Git fetch storage for apme
+            Before=kubelet.service
+
+            [Mount]
+            What=tmpfs
+            Where=/var/lib/apme-git-fetch/apme
+            Type=tmpfs
+            Options=size=512m,nr_inodes=8192,mode=0770,gid=1000870000,nodev,nosuid,noexec
+
+            [Install]
+            WantedBy=local-fs.target

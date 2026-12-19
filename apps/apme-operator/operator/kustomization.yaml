@@ -18,7 +18,7 @@ patches:
     target:
       kind: Deployment
       name: apme-operator-controller-manager
-  # Preview the additive schema from ansible/apme-operator#67 for apme-dev.
+  # Preview the additive schema from ansible/apme-operator#67.
   - target:
       group: apiextensions.k8s.io
       version: v1
